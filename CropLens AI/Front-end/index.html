@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CropLens — AI Plant Identifier</title>
+<title>CropLens | Flower Identifier</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,14 +87,14 @@
   .upload-zone::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(82,183,136,0.06), transparent); opacity: 0; transition: opacity 0.3s; }
   .upload-zone:hover::before, .upload-zone.drag-over::before { opacity: 1; }
   .upload-zone:hover, .upload-zone.drag-over { border-color: var(--green-light); background: rgba(82,183,136,0.07); transform: translateY(-2px); }
-  .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; z-index: 2; }
   .upload-icon { width: 60px; height: 60px; background: rgba(82,183,136,0.12); border: 1.5px solid rgba(82,183,136,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--green-light); transition: all 0.25s; }
   .upload-zone:hover .upload-icon { background: rgba(82,183,136,0.2); transform: scale(1.08); }
   .upload-zone .upload-title { color: rgba(216,243,220,0.85); font-size: 16px; font-weight: 500; margin-bottom: 5px; }
   .upload-zone .upload-hint { font-size: 13px; color: rgba(216,243,220,0.38); margin-bottom: 16px; }
   .upload-formats { display: flex; justify-content: center; gap: 6px; }
   .format-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(216,243,220,0.4); font-size: 10px; font-weight: 600; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
-  .img-preview { width: 100%; max-height: 320px; object-fit: cover; border-radius: var(--radius); display: none; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .img-preview { width: 100%; max-height: 320px; object-fit: contain; background: #fff; border-radius: var(--radius); display: none; margin-bottom: 16px; box-shadow: var(--shadow); }
   .img-preview.show { display: block; animation: fadeIn 0.4s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
   .camera-wrapper { position: relative; border-radius: var(--radius); overflow: hidden; background: #000; aspect-ratio: 4/3; margin-bottom: 16px; box-shadow: var(--shadow); }
@@ -176,7 +176,7 @@
   .npk-fill.n { background: linear-gradient(90deg, #43a047, #66bb6a); }
   .npk-fill.p { background: linear-gradient(90deg, #f57c00, #ffa726); }
   .npk-fill.k { background: linear-gradient(90deg, #1976d2, #42a5f5); }
-  .npk-val { font-size: 12px; color: var(--text-muted); width: 32px; text-align: right; font-weight: 500; }
+  .npk-val { font-size: 12px; color: var(--text-muted); width: 56px; text-align: right; font-weight: 500; }
   .fert-rec { font-size: 13px; color: var(--brown); margin-top: 12px; line-height: 1.6; padding-top: 10px; border-top: 1px solid rgba(0,0,0,0.06); }
   .medicinal-section { background: #f0fdf4; border-radius: 14px; padding: 16px 14px; margin-bottom: 10px; border-left: 3px solid var(--green-light); }
   .medicinal-section .sec-title { color: var(--green-mid); }
@@ -188,7 +188,7 @@
   .timeline-section .sec-title { color: #3b6bdb; }
   .timeline-steps { display: flex; gap: 0; overflow-x: auto; padding-bottom: 4px; padding-top: 6px; scrollbar-width: none; }
   .timeline-steps::-webkit-scrollbar { display: none; }
-  .t-step { flex: 1; min-width: 72px; text-align: center; position: relative; }
+  .t-step { flex: 1; min-width: 56px; text-align: center; position: relative; }
   .t-step:not(:last-child)::after { content: ''; position: absolute; top: 13px; right: -1px; width: 50%; height: 2px; background: linear-gradient(90deg, #c7d7fd, #dce6fe); z-index: 0; }
   .t-step:not(:first-child)::before { content: ''; position: absolute; top: 13px; left: -1px; width: 50%; height: 2px; background: linear-gradient(90deg, #dce6fe, #c7d7fd); z-index: 0; }
   .t-dot { width: 30px; height: 30px; background: linear-gradient(135deg, #6b9bfa, #8ab4fb); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-size: 14px; position: relative; z-index: 1; box-shadow: 0 2px 8px rgba(107,155,250,0.35); }
@@ -366,16 +366,16 @@ filter:blur(20px);
       <div class="logo-icon">🌿</div>
     </div>
     <h1>Crop<span>Lens</span></h1>
-    <p class="header-sub">AI-powered crop & plant identification</p>
-    <div class="header-badge">Live Analysis</div>
+    <p class="header-sub">Identifies field pea, black cumin and onion flowers</p>
+    <div class="header-badge">Runs in your browser</div>
   </header>
 
   <div class="known-crops">
-    <div class="known-crops-label">Optimised for</div>
+    <div class="known-crops-label">Recognises</div>
     <div class="crop-chips">
-      <span class="crop-chip">🌱 Black Cumin (Nigella sativa)</span>
-      <span class="crop-chip">🌸 Sweet Pea (Lathyrus odoratus)</span>
-      <span class="crop-chip">🧅 Allium Cepa (Onion)</span>
+      <span class="crop-chip">🌼 Black Cumin (Nigella sativa)</span>
+      <span class="crop-chip">🌸 Field Pea (Pisum sativum)</span>
+      <span class="crop-chip">🧅 Onion (Allium cepa)</span>
     </div>
   </div>
 
@@ -397,19 +397,19 @@ filter:blur(20px);
       <div class="upload-icon">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
       </div>
-      <p class="upload-title">Drop your plant photo here</p>
-      <p class="upload-hint">or click anywhere to browse</p>
+      <p class="upload-title">Drop your flower photo here</p>
+      <p class="upload-hint">A plain white background works best</p>
       <div class="upload-formats">
         <span class="format-pill">jpg</span>
         <span class="format-pill">png</span>
         <span class="format-pill">webp</span>
-        <span class="format-pill">heic</span>
       </div>
     </div>
     <div style="margin-top: 14px;">
+      <button type="button" class="btn btn-secondary" id="changeBtn" onclick="document.getElementById('fileInput').click()" style="display:none;width:100%;margin-bottom:10px;">Choose another photo</button>
       <button class="btn btn-primary" id="analyzeUploadBtn" onclick="analyzeImage('upload')" disabled>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Identify Crop
+        Identify Flower
       </button>
     </div>
   </div>
@@ -450,20 +450,20 @@ filter:blur(20px);
       <div class="spinner"></div>
       <div class="spinner-inner"></div>
     </div>
-    <p class="loading-title">Analysing your plant…</p>
-    <p>Consulting our botanical AI model</p>
-    <p class="loading-tip">🔬 Checking leaf structure, colour &amp; form</p>
+    <p class="loading-title">Checking your flower…</p>
+    <p>Comparing colour and texture</p>
+    <p class="loading-tip">🔬 Your photo stays on this device</p>
     <div class="loading-steps">
       <div class="loading-step"><div class="loading-step-dot"></div>Detect</div>
       <div class="loading-step"><div class="loading-step-dot"></div>Classify</div>
-      <div class="loading-step"><div class="loading-step-dot"></div>Research</div>
+      <div class="loading-step"><div class="loading-step-dot"></div>Compare</div>
       <div class="loading-step"><div class="loading-step-dot"></div>Report</div>
     </div>
   </div>
 
   <div class="error-card" id="errorCard">
     <div class="error-icon">🔍</div>
-    <p>Could not analyse the image</p>
+    <p>Could not identify this photo</p>
     <p class="err-sub" id="errorMsg">Please try again with a clearer, well-lit photo. Make sure leaves or flowers are clearly visible.</p>
   </div>
 
@@ -489,7 +489,7 @@ filter:blur(20px);
       <div class="section-divider"><span>Soil &amp; Nutrients</span></div>
       <div class="fertilizer-section">
         <div class="sec-header">
-          <div class="sec-title">🧪 Fertilizer Recommendation</div>
+          <div class="sec-title">🧪 Relative Nutrient Need</div>
           <div class="npk-legend">
             <span class="npk-dot n">N</span>
             <span class="npk-dot p">P</span>
@@ -513,9 +513,9 @@ filter:blur(20px);
         <div class="sec-title" style="color:#3b6bdb;margin-bottom:10px;">📅 Growing Timeline</div>
         <div class="timeline-steps" id="timelineSteps"></div>
       </div>
-      <div class="section-divider"><span>Medicinal Profile</span></div>
+      <div class="section-divider"><span>Uses</span></div>
       <div class="medicinal-section" id="medicinalSection">
-        <div class="sec-title" style="color:var(--green-mid);margin-bottom:10px;">💊 Medicinal Properties</div>
+        <div class="sec-title" style="color:var(--green-mid);margin-bottom:10px;">💊 Uses and Properties</div>
         <div class="med-tags-wrap" id="medTags"></div>
         <p class="med-desc" id="medDesc">—</p>
       </div>
@@ -525,7 +525,7 @@ filter:blur(20px);
   <button class="reset-btn" id="resetBtn" onclick="resetAll()" style="display:none;">← Analyse another plant</button>
 
   <div class="app-footer">
-    <p class="footer-note">Results are AI-generated. Always verify crop identification with a <strong>certified agronomist</strong> before making cultivation or medicinal decisions.</p>
+    <p class="footer-note">This is a simple colour and texture check, not a trained model. Confirm any result with a <strong>certified agronomist</strong> before making cultivation or medicinal decisions.</p>
   </div>
 </div>
 
@@ -570,8 +570,8 @@ filter:blur(20px);
   init(); tick();
 })();
 
-let uploadedImageBase64 = null;
-let capturedImageBase64 = null;
+let uploadedImage = null;
+let capturedImage = null;
 let cameraStream = null;
 
 function switchTab(tab) {
@@ -593,10 +593,12 @@ function handleFile(e) {
   const reader = new FileReader();
   reader.onload = ev => {
     const dataUrl = ev.target.result;
-    uploadedImageBase64 = dataUrl.split(',')[1];
+    uploadedImage = dataUrl;
     const preview = document.getElementById('previewImg');
     preview.src = dataUrl; preview.classList.add('show');
     document.getElementById('uploadZone').style.display = 'none';
+    document.getElementById('changeBtn').style.display = 'flex';
+    hideResults();
     document.getElementById('analyzeUploadBtn').disabled = false;
   };
   reader.readAsDataURL(file);
@@ -631,7 +633,7 @@ function takeSnapshot() {
   canvas.width = video.videoWidth; canvas.height = video.videoHeight;
   canvas.getContext('2d').drawImage(video, 0, 0);
   const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-  capturedImageBase64 = dataUrl.split(',')[1];
+  capturedImage = dataUrl;
   const preview = document.getElementById('snapPreview');
   preview.src = dataUrl; preview.classList.add('show');
   document.getElementById('analyzeCamBtn').disabled = false;
@@ -641,29 +643,110 @@ function takeSnapshot() {
   document.getElementById('camStatus').style.display = 'none';
 }
 
+const FLOWERS = {
+  pea: {
+    emoji:'🌸', cropName:'Field Pea', sciName:'Pisum sativum',
+    growingSeason:'Rabi (sow Oct to Nov)', waterNeeds:'Moderate, avoid waterlogging', timeNeeded:'60 to 90 days for green pods', temperature:'10 to 25 °C',
+    npk:{n:1,p:3,k:2}, fertRec:'Peas fix much of their own nitrogen, so a small starter dose is usually enough. Phosphorus matters most. Set exact rates from a soil test.',
+    soilType:'Well-drained loam', sunlight:'Full sun', spacing:'About 30 × 10 cm', ph:'6.0 to 7.5',
+    timeline:[['🌰','Sowing','Day 0'],['🌱','Sprout','7 to 10 d'],['🌿','Vines','3 to 6 wk'],['🌸','Flower','6 to 9 wk'],['🫛','Pods','9 to 13 wk']],
+    medicinalTags:['Protein','Dietary fibre','Folate'], medicinalDesc:'Mainly a food crop. The peas are a good source of plant protein and fibre. Do not confuse it with ornamental sweet pea (Lathyrus odoratus), whose seeds are poisonous.'
+  },
+  nigella: {
+    emoji:'🌼', cropName:'Black Cumin (Kalojira)', sciName:'Nigella sativa',
+    growingSeason:'Rabi (sow late Oct to Nov)', waterNeeds:'Low to moderate', timeNeeded:'About 120 to 150 days', temperature:'12 to 25 °C',
+    npk:{n:2,p:2,k:2}, fertRec:'Add well-rotted compost before sowing, then balanced NPK with the nitrogen split into two doses. Set exact rates from a soil test.',
+    soilType:'Sandy loam to loam', sunlight:'Full sun', spacing:'Rows 15 to 30 cm', ph:'6.5 to 7.5',
+    timeline:[['🌰','Sowing','Day 0'],['🌱','Sprout','1 to 2 wk'],['🌿','Growth','3 to 9 wk'],['🌼','Flower','10 to 14 wk'],['🫘','Seeds','17 to 21 wk']],
+    medicinalTags:['Thymoquinone','Traditional remedy','Spice'], medicinalDesc:'The seeds are used as a spice and in traditional medicine. Thymoquinone has been studied for anti-inflammatory and antioxidant effects, but this is not proof that it treats any disease.'
+  },
+  onion: {
+    emoji:'🧅', cropName:'Onion (flower head)', sciName:'Allium cepa',
+    growingSeason:'Rabi (plant Oct to Dec)', waterNeeds:'Moderate, light and regular', timeNeeded:'100 to 150 days for bulbs', temperature:'13 to 25 °C',
+    npk:{n:2,p:2,k:3}, fertRec:'Use compost with balanced NPK and enough potassium and sulphur. Avoid late nitrogen on a bulb crop. Set exact rates from a soil test.',
+    soilType:'Loose, fertile loam', sunlight:'Full sun', spacing:'About 15 × 10 cm', ph:'6.0 to 7.0',
+    timeline:[['🧅','Planting','Day 0'],['🌱','Leaves','2 to 8 wk'],['🌿','Stalk','9 to 12 wk'],['💮','Flower','13 to 16 wk'],['🌰','Seeds','18 to 22 wk']],
+    medicinalTags:['Quercetin','Sulphur compounds','Vitamin C'], medicinalDesc:'Onion bulbs contain quercetin and sulphur compounds with antioxidant activity. A flower head like this belongs to a seed crop.'
+  }
+};
+
+// Measures the flower pixels. The plain background is flood-filled from the edges and ignored.
+async function measure(dataUrl) {
+  const img = new Image();
+  img.src = dataUrl;
+  try { await img.decode(); } catch (e) { throw new Error('This file could not be opened. Please use a JPG, PNG or WEBP image.'); }
+  const scale = 256 / Math.max(img.width, img.height);
+  const w = Math.max(1, Math.round(img.width*scale)), h = Math.max(1, Math.round(img.height*scale));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0,0,w,h);          // transparent cut-outs become white
+  x.imageSmoothingQuality = 'high'; x.drawImage(img,0,0,w,h);
+  const d = x.getImageData(0,0,w,h).data, N = w*h;
+  const H = new Float32Array(N), S = new Float32Array(N), V = new Float32Array(N), G = new Float32Array(N);
+  for (let i=0;i<N;i++) {
+    const r=d[i*4]/255, g=d[i*4+1]/255, b=d[i*4+2]/255;
+    const max=Math.max(r,g,b), df=max-Math.min(r,g,b);
+    let hue=0;
+    if (df) hue = max===r ? ((g-b)/df+6)%6 : max===g ? (b-r)/df+2 : (r-g)/df+4;
+    H[i]=hue*60; S[i]=max?df/max:0; V[i]=max; G[i]=(r+g+b)/3;
+  }
+  const border = [];
+  for (let i=0;i<w;i++) border.push(i, N-w+i);
+  for (let j=0;j<h;j++) border.push(j*w, j*w+w-1);
+  // white backdrop, or slightly grey paper in camera shots
+  const plain = i => S[i] < 0.12 && V[i] > 0.72;
+  const strict = border.filter(i => S[i]<0.07 && V[i]>0.94).length > border.length*0.4;
+  const isBg = strict ? (i => S[i]<0.07 && V[i]>0.94) : plain;
+  const bg = new Uint8Array(N), stack = [];
+  const visit = i => { if (!bg[i] && isBg(i)) { bg[i]=1; stack.push(i); } };
+  border.forEach(visit);
+  while (stack.length) {
+    const i = stack.pop(), col = i%w;
+    if (col>0) visit(i-1);
+    if (col<w-1) visit(i+1);
+    if (i>=w) visit(i-w);
+    if (i<N-w) visit(i+w);
+  }
+  let n=0, pink=0, yellow=0, pale=0, edge=0;
+  for (let i=0;i<N;i++) {
+    if (bg[i]) continue;
+    n++;
+    if ((H[i]>=285 || H[i]<=15) && S[i]>0.18) pink++;
+    if (H[i]>35 && H[i]<=65 && S[i]>0.4) yellow++;
+    if (S[i]<0.18 && V[i]>0.45) pale++;
+    const up = i>=w ? G[i-w] : G[i], left = i%w ? G[i-1] : G[i];
+    if (Math.abs(G[i]-up)+Math.abs(G[i]-left) > 0.08) edge++;
+  }
+  n = n || 1;
+  return { area:(N - bg.reduce((a,v)=>a+v,0))/N, pink:pink/n, yellow:yellow/n, pale:pale/n, edge:edge/n };
+}
+
+function classify(f) {
+  if (f.area < 0.02) return null;
+  if (f.pink > 0.25 && f.pale > 0.1) return { key:'pea', strong: f.pink > 0.4 };
+  if (f.pink > 0.08) return null;
+  if (f.yellow > 0.10 && f.pale > 0.25) return { key:'nigella', strong: f.yellow > 0.15 && f.pale > 0.35 };
+  if (f.pale > 0.55 && f.yellow < 0.07 && f.edge > 0.4) return { key:'onion', strong: f.pale > 0.65 && f.edge > 0.55 };
+  return null;
+}
+
 async function analyzeImage(source) {
-  const base64 = source === 'upload' ? uploadedImageBase64 : capturedImageBase64;
-  if (!base64) return;
+  const dataUrl = source === 'upload' ? uploadedImage : capturedImage;
+  if (!dataUrl) return;
   hideResults();
   document.getElementById('loadingCard').classList.add('show');
-  const btnId = 'analyze' + (source === 'upload' ? 'Upload' : 'Cam') + 'Btn';
-  document.getElementById(btnId).disabled = true;
-
+  const btn = document.getElementById('analyze' + (source === 'upload' ? 'Upload' : 'Cam') + 'Btn');
+  btn.disabled = true;
   try {
-    const response = await fetch("/analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ image: base64, mime: "image/jpeg" })
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Server error');
-    renderResult(data);
+    const match = classify(await measure(dataUrl));
+    if (!match) throw new Error('It does not look like field pea, black cumin or onion. Try one flower, close up, in good light, against plain white paper.');
+    renderResult({ ...FLOWERS[match.key], strong: match.strong });
   } catch (err) {
     document.getElementById('loadingCard').classList.remove('show');
     document.getElementById('errorCard').classList.add('show');
-    document.getElementById('errorMsg').textContent = err.message || 'Failed to analyse. Please try again.';
+    document.getElementById('errorMsg').textContent = err.message;
   }
-  document.getElementById(btnId).disabled = false;
+  btn.disabled = false;
 }
 
 function renderResult(r) {
@@ -673,21 +756,21 @@ function renderResult(r) {
   document.getElementById('cropEmoji').textContent = r.emoji || '🌱';
   document.getElementById('cropName').textContent = r.cropName || 'Unknown Plant';
   document.getElementById('sciName').textContent = r.sciName || '';
-  setTimeout(() => { document.getElementById('confidenceFill').style.width = (r.confidence || 0) + '%'; }, 80);
-  document.getElementById('confidenceLabel').textContent = (r.confidence || 0) + '% confidence';
+  setTimeout(() => { document.getElementById('confidenceFill').style.width = (r.strong ? 90 : 55) + '%'; }, 80);
+  document.getElementById('confidenceLabel').textContent = r.strong ? 'Strong match' : 'Partial match';
   document.getElementById('growingSeason').textContent = r.growingSeason || '—';
   document.getElementById('waterNeeds').textContent = r.waterNeeds || '—';
   document.getElementById('timeNeeded').textContent = r.timeNeeded || '—';
   document.getElementById('temperature').textContent = r.temperature || '—';
-  const npk = r.npk || { n:0, p:0, k:0 };
+  const npk = r.npk, LEVEL = ['', 'Low', 'Medium', 'High'];
   setTimeout(() => {
-    document.getElementById('nBar').style.width = npk.n + '%';
-    document.getElementById('pBar').style.width = npk.p + '%';
-    document.getElementById('kBar').style.width = npk.k + '%';
+    document.getElementById('nBar').style.width = (npk.n * 33) + '%';
+    document.getElementById('pBar').style.width = (npk.p * 33) + '%';
+    document.getElementById('kBar').style.width = (npk.k * 33) + '%';
   }, 150);
-  document.getElementById('nVal').textContent = npk.n + '%';
-  document.getElementById('pVal').textContent = npk.p + '%';
-  document.getElementById('kVal').textContent = npk.k + '%';
+  document.getElementById('nVal').textContent = LEVEL[npk.n];
+  document.getElementById('pVal').textContent = LEVEL[npk.p];
+  document.getElementById('kVal').textContent = LEVEL[npk.k];
   document.getElementById('fertRec').textContent = r.fertRec || '—';
   const careItems = [
     { label:'Soil Type', value: r.soilType, icon:'🪱' },
@@ -704,14 +787,14 @@ function renderResult(r) {
   }
   const container = document.getElementById('timelineSteps');
   container.innerHTML = '';
-  (r.timeline || []).forEach(step => {
+  r.timeline.forEach(([emoji, label, dur]) => {
     const div = document.createElement('div');
     div.className = 't-step';
-    div.innerHTML = '<div class="t-dot">' + step.emoji + '</div><div class="t-label">' + step.label + '</div><div class="t-dur">' + step.dur + '</div>';
+    div.innerHTML = '<div class="t-dot">' + emoji + '</div><div class="t-label">' + label + '</div><div class="t-dur">' + dur + '</div>';
     container.appendChild(div);
   });
   const medSection = document.getElementById('medicinalSection');
-  if (r.hasMedicinal) {
+  if (r.medicinalTags) {
     medSection.style.display = 'block';
     document.getElementById('medTags').innerHTML = (r.medicinalTags || []).map(t => '<span class="med-tag">' + t + '</span>').join('');
     document.getElementById('medDesc').textContent = r.medicinalDesc || '—';
@@ -722,10 +805,11 @@ function renderResult(r) {
 }
 
 function resetAll() {
-  uploadedImageBase64 = null; capturedImageBase64 = null;
+  uploadedImage = null; capturedImage = null;
   if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
   document.getElementById('previewImg').classList.remove('show');
   document.getElementById('uploadZone').style.display = 'block';
+  document.getElementById('changeBtn').style.display = 'none';
   document.getElementById('fileInput').value = '';
   document.getElementById('analyzeUploadBtn').disabled = true;
   document.getElementById('videoEl').style.display = 'none';
